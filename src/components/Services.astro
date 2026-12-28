@@ -1,40 +1,27 @@
 ---
 import { Image } from 'astro:assets';
-import cleaning from '../assets/cleaning.jpg';
-import xray from '../assets/xray.jpg';
-import bridge from '../assets/bridge-diagram.jpg';
-import shade from '../assets/shade-match.jpg';
-import braces from '../assets/clear-braces.jpg';
 import room from '../assets/treatment-room.jpg';
+import { services, servicePath } from '../services';
 
-const services = [
-  { need: 'I need a checkup', img: cleaning, alt: 'A patient having her teeth examined',
-    text: 'Regular visits every six months keep small problems small. We examine, clean and talk you through what we see.',
-    list: ['Exams and consultations', 'Cleanings', 'Digital X-rays', 'Gum care (periodontics)', 'Night guards', 'Desensitization'] },
-  { need: 'I have a damaged tooth', img: xray, alt: 'X-ray showing teeth with crowns',
-    text: 'A crown covers what is left of a broken or decayed tooth to make it whole again. It usually takes two visits, with a temporary crown in between.',
-    list: ['Tooth-coloured fillings', 'Root canal therapy', 'Porcelain and metal crowns', 'Extractions'] },
-  { need: 'I have missing teeth', img: bridge, alt: 'Diagram of a dental bridge fitting over two neighbouring teeth',
-    text: 'A bridge joins to the teeth or implants on either side of a gap, and helps stop the remaining teeth from drifting.',
-    list: ['Implants', 'Bridges', 'Complete dentures', 'Partial dentures', 'Immediate dentures'] },
-  { need: 'I want a brighter smile', img: shade, alt: 'A shade guide held beside a patient’s teeth',
-    text: 'From whitening to veneers, we start with how you would like your teeth to look, then match the shade to you.',
-    list: ['Whitening', 'Veneers and laminates', 'White fillings', 'Ceramic crowns and bridges'] },
-  { need: 'I want straighter teeth', img: braces, alt: 'A smile with clear braces',
-    text: 'Clear braces are a quieter option for adults who never wanted to wear metal ones.',
-    list: ['Orthodontics', 'Clear braces'] },
+// Children have their own section further down the homepage.
+const needs = [
+  ...services.filter((s) => s.slug !== 'children').map((s) => ({
+    need: s.need, img: s.img, alt: s.alt, text: s.short, href: servicePath(s.slug), link: `More about ${s.name.toLowerCase()}`,
+  })),
   { need: 'I’m nervous about the dentist', img: room, alt: 'A bright dental treatment room',
     text: 'Tell us when you call. We can offer nitrous oxide, a light sedation that helps you relax while you stay awake.',
-    list: ['Conscious sedation with nitrous oxide'] },
+    href: '/new-patients/#nervous', link: 'More for nervous patients' },
 ];
 ---
 <section id="services" class="wrap">
   <div class="intro">
     <h2>What brings you in?</h2>
-    <p>General, cosmetic and specialty dentistry in one office. Pick what sounds like you.</p>
+    <p>General and cosmetic dentistry in one office. Pick what sounds like you.</p>
+    <p><a class="go" href="/services/">See all services</a></p>
+    <p class="cdcp"><strong>We accept the Canadian Dental Care Plan (CDCP).</strong> <a href="/new-patients/#cdcp">How the plan works</a></p>
   </div>
   <div class="list">
-    {services.map((s, i) => (
+    {needs.map((s, i) => (
       <details name="services" open={i === 0}>
         <summary>
           <h3>{s.need}</h3>
@@ -43,7 +30,7 @@ const services = [
         <div class="body">
           <div class="text">
             <p>{s.text}</p>
-            <ul>{s.list.map((x) => <li>{x}</li>)}</ul>
+            <a class="go" href={s.href}>{s.link}</a>
           </div>
           <Image src={s.img} alt={s.alt} quality={88} />
         </div>
@@ -55,7 +42,9 @@ const services = [
 <style>
   section { padding-block: var(--section); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); }
   .intro { position: sticky; top: 8rem; align-self: start; }
-  .intro p { margin-top: 1.1rem; max-width: 30ch; }
+  .intro p { margin-top: 1.1rem; max-width: 34ch; }
+  .intro .cdcp { margin-top: 1.75rem; padding: 1.1rem 1.3rem; border-radius: 0.75rem; background: var(--mint-pale); }
+  .body .go { margin-top: 1rem; }
   .list { interpolate-size: allow-keywords; }
   details { border-bottom: 2px solid var(--mint); }
   details:first-child { border-top: 2px solid var(--mint); }
@@ -69,8 +58,6 @@ const services = [
   details[open]::details-content { block-size: auto; }
   .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: 1.5rem 2.5rem; padding: 0.35rem 0 2.25rem; }
   .body img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.75rem; }
-  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.4rem; }
-  li { background: var(--mint-pale); padding: 0.3rem 0.85rem; border-radius: 0.5rem; font-size: 1.0625rem; }
   @media (max-width: 62rem) {
     section { grid-template-columns: 1fr; }
     .intro { position: static; }

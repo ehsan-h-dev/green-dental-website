@@ -4,16 +4,18 @@ import aBefore from '../assets/case-a-before.jpg';
 import aAfter from '../assets/case-a-after.jpg';
 import bBefore from '../assets/case-b-before.jpg';
 import bAfter from '../assets/case-b-after.jpg';
+import cBefore from '../assets/case-c-before.jpg';
+import cAfter from '../assets/case-c-after.jpg';
+import dBefore from '../assets/case-d-before.jpg';
+import dAfter from '../assets/case-d-after.jpg';
 const cases = [
   { name: 'Crowded lower teeth', before: aBefore, after: aAfter },
   { name: 'Uneven front teeth', before: bBefore, after: bAfter },
+  { name: 'Gap between the front teeth', before: cBefore, after: cAfter },
+  { name: 'Gaps around the front teeth', before: dBefore, after: dAfter },
 ];
 ---
 <section id="results" class="wrap">
-  <div class="intro">
-    <h2>Before and after</h2>
-    <p>Drag across each photo to compare. Every mouth is different, so your own result will depend on your teeth and treatment.</p>
-  </div>
   <div class="cases">
     {cases.map((c) => (
       <figure>
@@ -41,9 +43,8 @@ const cases = [
 </script>
 
 <style>
-  section { padding-block: var(--section); }
-  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; align-items: end; }
-  .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; margin-top: 2.75rem; }
+  section { padding-bottom: var(--section); }
+  .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
   .compare { --at: 50%; position: relative; aspect-ratio: 5 / 2.6; overflow: hidden; border-radius: 0.75rem; }
   .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .compare .before { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
@@ -54,5 +55,5 @@ const cases = [
   .tag { position: absolute; bottom: 0.75rem; padding: 0.15rem 0.7rem; border-radius: 0.4rem; background: var(--pine); color: var(--white); font-size: 1rem; pointer-events: none; }
   .l { left: 0.75rem; } .r { right: 0.75rem; }
   figcaption { margin-top: 0.8rem; font: 600 1.25rem var(--display); }
-  @media (max-width: 56rem) { .intro, .cases { grid-template-columns: 1fr; } }
+  @media (max-width: 56rem) { .cases { grid-template-columns: 1fr; } }
 </style>

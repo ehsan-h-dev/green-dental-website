@@ -27,3 +27,6 @@ export const hours: { day: string; open: number | null; close: number | null }[]
 
 export const formatHour = (h: number) =>
   h === 12 ? 'noon' : h > 12 ? `${h - 12} PM` : `${h} AM`;
+
+/** Every "Request an appointment" button goes here. */
+export const bookPath = '/contact/#book';

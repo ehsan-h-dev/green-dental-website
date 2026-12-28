@@ -1,0 +1,113 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import DraftNote from '../components/DraftNote.astro';
+import BookBand from '../components/BookBand.astro';
+import { site, bookPath } from '../site';
+
+// DRAFT: topics follow the new patient page of 6006yongedental.ca, at the user's request,
+// so the client can see the idea. `sample` marks what Green Dental Care has not confirmed.
+const visit = [
+  { name: 'You arrive', text: 'We go over your medical and dental history with you.' },
+  { name: 'We take a look', text: 'The dentist examines your teeth and gums, and takes X-rays if you need them.' },
+  { name: 'We make a plan', text: 'You get a treatment plan and a cost estimate before any treatment starts.' },
+];
+const bring = ['Photo ID', 'Your dental insurance card or plan details', 'Your CDCP member ID, if you are covered', 'A list of the medications you take'];
+const faqs = [
+  { q: 'How do I book my first visit?', a: `Call ${site.phone} or send a request from our contact page. We will call you to confirm a time.` },
+  { q: 'Do you bill my insurance directly?', sample: true, a: 'Yes. We work with most major insurance plans, bill them directly and check what your plan covers before treatment.' },
+  { q: 'What if I don’t have insurance?', sample: true, a: 'Ask us about payment plans. Treatment can also be spread over several visits to fit your budget.' },
+  { q: 'Is there parking?', a: 'Yes, beside the building and underground. We are at 280 Sheppard Avenue East, between Willowdale Avenue and Bayview Avenue.' },
+  { q: 'Can I bring my children?', a: 'Yes. We look after children as well as adults, and our staff are trained to help them stay calm.' },
+  { q: 'Which languages do you speak?', sample: true, a: 'The clinic will list its languages here.' },
+  { q: 'Is the clinic wheelchair accessible?', sample: true, a: 'The clinic will describe its entrance, elevator and washroom here.' },
+];
+---
+<Page draft title="New patients | Green Dental Care, North York" description="Your first visit to Green Dental Care in North York: what happens, what to bring, insurance and the Canadian Dental Care Plan.">
+  <PageHead title="Welcome, new patients" lead="Here is what happens at your first visit, what to bring and how paying for it works.">
+    <div class="actions">
+      <a class="button" href={bookPath}>Request an appointment</a>
+      <a class="button quiet" href="#cdcp">We accept the CDCP</a>
+    </div>
+  </PageHead>
+
+  <div class="wrap top"><DraftNote>This page shows what a new patient page could cover. Please confirm the first visit steps and the list of what to bring. Answers marked “Sample” are examples only, not yet facts about this clinic.</DraftNote></div>
+
+  <section class="wrap section">
+    <h2>Your first visit</h2>
+    <ol>{visit.map((v) => <li><h3>{v.name}</h3><p>{v.text}</p></li>)}</ol>
+    <div class="bring">
+      <h3>What to bring</h3>
+      <ul>{bring.map((b) => <li>{b}</li>)}</ul>
+    </div>
+  </section>
+
+  <section id="cdcp" class="on-dark cdcp">
+    <div class="wrap grid">
+      <div>
+        <h2>We accept the Canadian Dental Care Plan</h2>
+        <p class="big">The CDCP is a federal plan that helps pay for dental care if you have no private dental insurance.</p>
+        <a class="go" href="https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html" target="_blank" rel="noopener">Check the rules and apply on Canada.ca<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+      <div class="facts">
+        <h3>Who can apply</h3>
+        <p>You may qualify if all of these are true:</p>
+        <ul>
+          <li>You have no access to private dental insurance.</li>
+          <li>Your adjusted family net income is less than $90,000.</li>
+          <li>You and your spouse or partner filed last year’s tax returns in Canada.</li>
+          <li>You are both residents of Canada for tax purposes.</li>
+        </ul>
+        <h3>What it may cost you</h3>
+        <p>The plan may not pay for everything. It depends on your income, the treatment and our fees, and some treatments need approval first. Braces are not covered at this time. Ask us what you would pay before you start.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="nervous" class="wrap section nervous">
+    <h2>Nervous about the dentist?</h2>
+    <div>
+      <p class="big">Tell us when you call. You won’t be the first, and we will take it at your pace.</p>
+      <p>We can offer nitrous oxide, a light sedation that you breathe in through a small mask. It helps you relax while you stay awake.</p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2>Common questions</h2>
+      <dl class="rows">
+        {faqs.map((f) => <div><dt>{f.q}</dt><dd>{f.sample && <span class="sample">Sample</span>}{f.a}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+  <BookBand title="Ready for your first visit?" />
+</Page>
+
+<style>
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .top { padding-top: 2.5rem; }
+  ol { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: 2.5rem; }
+  ol li { counter-increment: step; }
+  h3 { font-size: 1.6rem; }
+  ol h3::before { content: counter(step) '. '; color: var(--leaf); }
+  ol p { margin-top: 0.7rem; }
+  .bring { margin-top: 3.5rem; padding-top: 2rem; border-top: 2px solid var(--mint); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); }
+  .bring ul { padding-left: 1.2rem; columns: 2; column-gap: 3rem; }
+  .bring li { break-inside: avoid; padding-bottom: 0.5rem; }
+  ::marker { color: var(--emerald); }
+  .cdcp { background: var(--pine); color: var(--white); padding-block: var(--section); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 7vw, 7rem); }
+  .big { font: 500 clamp(1.3rem, 2.1vw, 1.7rem)/1.35 var(--display); max-width: 36ch; }
+  .cdcp .big { color: var(--mint); margin-block: 1.6rem 1.25rem; }
+  .facts p { margin-top: 0.6rem; }
+  .facts ul { padding-left: 1.2rem; margin-block: 0.6rem 2.25rem; }
+  .facts li { padding-block: 0.25rem; }
+  .nervous { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2rem, 7vw, 7rem); }
+  .nervous p + p { margin-top: 1.25rem; }
+  .faq { padding-bottom: var(--section); }
+  .faq .rows { margin-top: 2.5rem; }
+  .sample { display: inline-block; margin-right: 0.6rem; padding: 0 0.6rem; border: 2px dashed var(--leaf); border-radius: 0.4rem; font-weight: 600; font-size: 1rem; }
+  @media (max-width: 56rem) { .grid, .nervous { grid-template-columns: 1fr; } }
+  @media (max-width: 48rem) { ol, .bring { grid-template-columns: 1fr; } }
+  @media (max-width: 30rem) { .bring ul { columns: 1; } .actions .button { width: 100%; } }
+</style>

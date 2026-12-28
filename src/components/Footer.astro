@@ -1,15 +1,41 @@
 ---
-import { site } from '../site';
+import { site, tel } from '../site';
+import { services, servicePath } from '../services';
+const pages = [
+  ['About', '/about/'], ['New patients', '/new-patients/'], ['Before and after', '/before-and-after/'],
+  ['Emergency', '/emergency/'], ['Contact and booking', '/contact/'],
+];
 ---
 <footer class="on-dark">
   <div class="wrap">
-    <p><strong>{site.name}</strong><br />{site.street}, {site.city}</p>
-    <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+    <div class="cols">
+      <div>
+        <p class="name">{site.name}</p>
+        <p>{site.street}<br />{site.city}</p>
+        <p><a href={tel(site.phone)}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <nav aria-label="Services">
+        <a class="title" href="/services/">Services</a>
+        {services.map((s) => <a href={servicePath(s.slug)}>{s.name}</a>)}
+      </nav>
+      <nav aria-label="Clinic">
+        <a class="title" href="/">Home</a>
+        {pages.map(([label, href]) => <a href={href}>{label}</a>)}
+      </nav>
+    </div>
+    <p class="copy">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
   </div>
 </footer>
 
 <style>
   footer { background: var(--pine); color: var(--mint); padding-bottom: 2.5rem; font-size: 1rem; }
-  .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; }
-  @media (max-width: 48rem) { footer { padding-bottom: 6.5rem; } }
+  .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem 3rem; padding-block: 3rem; border-top: 1px solid rgb(205 231 214 / 0.3); }
+  .name, .title { font: 700 1.25rem var(--display); color: var(--white); }
+  p + p { margin-top: 0.75rem; }
+  nav { display: grid; align-content: start; }
+  nav a { padding-block: 0.35rem; width: fit-content; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .copy { margin: 0; }
+  @media (max-width: 48rem) { footer { padding-bottom: 6.5rem; } .cols { grid-template-columns: 1fr 1fr; } .cols > div { grid-column: 1 / -1; } }
+  @media (max-width: 22rem) { .cols { grid-template-columns: 1fr; } }
 </style>

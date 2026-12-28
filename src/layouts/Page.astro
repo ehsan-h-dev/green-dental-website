@@ -1,0 +1,12 @@
+---
+/** Every page: head, header, main, footer. */
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props { title: string; description: string; draft?: boolean }
+---
+<Base {...Astro.props}>
+  <Header />
+  <main id="main"><slot /></main>
+  <Footer />
+</Base>

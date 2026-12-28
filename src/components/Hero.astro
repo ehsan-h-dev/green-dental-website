@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import woman from '../assets/hero-woman.png';
-import { site, tel, hours } from '../site';
+import { site, tel, hours, bookPath } from '../site';
 ---
 <section class="hero">
   <div class="photo">
@@ -22,7 +22,7 @@ import { site, tel, hours } from '../site';
     </h1>
     <p class="lead">Dr. Zahra Hosseini and her team look after families in North York, from a child’s first filling to a full set of dentures.</p>
     <div class="actions">
-      <a class="button" href="#book">Request an appointment</a>
+      <a class="button" href={bookPath}>Request an appointment</a>
       <a class="button quiet" href={tel(site.phone)}>Call {site.phone}</a>
     </div>
     <p class="today" data-hours={JSON.stringify(hours)}>Open Monday, Tuesday and Thursday to Saturday</p>

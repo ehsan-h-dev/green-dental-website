@@ -1,0 +1,57 @@
+---
+import Page from '../../layouts/Page.astro';
+import PageHead from '../../components/PageHead.astro';
+import BookBand from '../../components/BookBand.astro';
+import { services, servicePath, type Service } from '../../services';
+
+export const getStaticPaths = () => services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+const { service: s } = Astro.props as { service: Service };
+const others = services.filter((o) => o.slug !== s.slug);
+---
+<Page title={`${s.name} | Green Dental Care, North York`} description={`${s.short} Green Dental Care, North York.`}>
+  <PageHead title={s.name} lead={s.lead} img={s.img} alt={s.alt} back={{ label: 'All services', href: '/services/' }} />
+
+  <section class="wrap section">
+    <h2>What we offer</h2>
+    <dl class="rows">
+      {s.treatments.map((t) => <div><dt>{t.name}</dt><dd>{t.text}</dd></div>)}
+    </dl>
+    {s.showResults && <p class="after"><a class="go" href="/before-and-after/">See before and after photos</a></p>}
+  </section>
+
+  {s.steps && (
+    <section class="steps">
+      <div class="wrap">
+        <h2>{s.steps.title}</h2>
+        <ol>{s.steps.items.map((i) => <li><h3>{i.name}</h3><p>{i.text}</p></li>)}</ol>
+      </div>
+    </section>
+  )}
+
+  <section class:list={['wrap', 'end', { spaced: s.steps }]}>
+    {s.note && <div class="note"><h2>{s.note.title}</h2><p>{s.note.text}</p></div>}
+    <nav aria-label="Other services">
+      <h2>Other services</h2>
+      <ul>{others.map((o) => <li><a href={servicePath(o.slug)}>{o.name}</a></li>)}</ul>
+    </nav>
+  </section>
+  <BookBand />
+</Page>
+
+<style>
+  .rows { margin-top: 2.5rem; }
+  .after { margin-top: 1.5rem; }
+  .steps { background: var(--mint-pale); padding-block: var(--section); }
+  ol { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: 2.5rem; }
+  li { counter-increment: step; }
+  ol h3 { font-size: 1.6rem; }
+  ol h3::before { content: counter(step) '. '; color: var(--leaf); }
+  ol p { margin-top: 0.7rem; }
+  .end { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 3rem clamp(2rem, 7vw, 7rem); padding-bottom: var(--section); }
+  .spaced { padding-top: var(--section); }
+  .end h2 { font-size: clamp(1.75rem, 2.8vw, 2.25rem); }
+  .note p { margin-top: 1rem; max-width: 48ch; }
+  nav ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0 2rem; margin-top: 0.75rem; }
+  nav a { display: inline-block; padding-block: 0.45rem; }
+  @media (max-width: 48rem) { ol { grid-template-columns: 1fr; } }
+</style>

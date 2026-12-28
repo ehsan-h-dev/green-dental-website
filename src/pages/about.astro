@@ -1,0 +1,44 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import DraftNote from '../components/DraftNote.astro';
+import BookBand from '../components/BookBand.astro';
+import reception from '../assets/reception.jpg';
+const promises = [
+  ['A warm welcome', 'We are a family-oriented office. Your comfort and convenience matter as much as your teeth.'],
+  ['Care for the whole family', 'Children, parents and grandparents can all be looked after here.'],
+  ['Most care in one place', 'From cleanings and fillings to braces, implants and cosmetic work.'],
+  ['Modern and environmentally conscious', 'We use up-to-date technology, including digital X-rays, and think about our effect on the environment.'],
+];
+---
+<Page title="About Dr. Zahra Hosseini | Green Dental Care, North York" description="Meet Dr. Zahra Hosseini and Green Dental Care, a family dental practice on Sheppard Avenue East in North York.">
+  <PageHead title="About our clinic" lead="Our practice rests on a simple principle: high quality dental care in a stress-free atmosphere." img={reception} alt="The reception desk at Green Dental Care, with green wood cabinets and plants" />
+
+  <section class="wrap section doctor">
+    <div>
+      <h2>Dr. Zahra Hosseini</h2>
+      <p class="role">DDS, DMD. Dental surgeon and family dentist</p>
+    </div>
+    <div class="text">
+      <p>Finding a dentist you are comfortable with is an important and personal decision. Dr. Hosseini and her team want to build a relationship with you that lasts, and to help you enjoy your smile.</p>
+      <p>Come with your questions, whether they are about a procedure, the price or your insurance.</p>
+      <DraftNote>A portrait and a short biography go here: where Dr. Hosseini studied, how long she has practised, the languages she speaks and what she enjoys about her work. Team members can be added below.</DraftNote>
+    </div>
+  </section>
+
+  <section class="wrap expect">
+    <h2>What you can expect</h2>
+    <dl class="rows">{promises.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+  </section>
+  <BookBand title="Come and meet us" />
+</Page>
+
+<style>
+  .doctor { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 3rem; }
+  .role { margin-top: 1rem; font-weight: 600; }
+  .text { display: grid; gap: 1.25rem; }
+  .text > p:first-child { font: 500 clamp(1.3rem, 2.1vw, 1.7rem)/1.35 var(--display); }
+  .expect { padding-bottom: var(--section); }
+  .rows { margin-top: 2.5rem; }
+  @media (max-width: 56rem) { .doctor { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,17 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import DraftNote from '../components/DraftNote.astro';
+import Results from '../components/Results.astro';
+import BookBand from '../components/BookBand.astro';
+---
+<Page draft title="Before and after | Green Dental Care, North York" description="Before and after photos of dental treatment at Green Dental Care in North York.">
+  <PageHead title="Before and after" lead="Drag across each photo to compare. Every mouth is different, so your own result will depend on your teeth and treatment." />
+  <div class="wrap note"><DraftNote>This is an idea for you to decide on. These photos come from the 2014 website. Keep this page only if they show Green Dental Care’s own patients, who agreed to have them published. Newer, larger photos would look much better.</DraftNote></div>
+  <Results />
+  <BookBand title="Wondering what is possible for you?" text="Book a consultation and we will look at your teeth together." />
+</Page>
+
+<style>
+  .note { padding-block: 2.5rem; }
+</style>

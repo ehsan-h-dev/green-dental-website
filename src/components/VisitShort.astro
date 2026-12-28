@@ -1,0 +1,29 @@
+---
+import { site, tel } from '../site';
+import Hours from './Hours.astro';
+---
+<section>
+  <div class="wrap grid">
+    <div><h2>Hours and location</h2><Hours /></div>
+    <div class="place">
+      <address>
+        <strong>{site.street}</strong><br />{site.city}<br />
+        <a href={tel(site.phone)}>{site.phone}</a>
+      </address>
+      <p>Between Willowdale and Bayview, just north of Highway 401. There is parking beside the building and underground.</p>
+      <div class="actions">
+        <a class="button" href={site.directions} target="_blank" rel="noopener">Get directions<span class="visually-hidden"> in Google Maps (opens in a new tab)</span></a>
+        <a class="button quiet" href="/contact/#visit">See the map</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  section { background: var(--mint-pale); padding-block: var(--section); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 7vw, 7rem); align-items: end; }
+  address { font: 500 clamp(1.3rem, 2.1vw, 1.7rem)/1.4 var(--display); }
+  p { margin-top: 1.25rem; max-width: 42ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  @media (max-width: 56rem) { .grid { grid-template-columns: 1fr; } }
+</style>

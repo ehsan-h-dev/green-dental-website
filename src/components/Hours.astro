@@ -1,0 +1,29 @@
+---
+import { hours, formatHour } from '../site';
+const week = [...hours.slice(1), hours[0]];
+---
+<table class="hours">
+  <caption class="visually-hidden">Opening hours</caption>
+  <tbody>
+    {week.map((h) => (
+      <tr data-day={hours.indexOf(h)}>
+        <th scope="row">{h.day}</th>
+        <td>{h.open === null ? 'Closed' : `${formatHour(h.open)} to ${formatHour(h.close!)}`}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<script>
+  const day = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Toronto' })).getDay();
+  document.querySelector(`.hours tr[data-day="${day}"]`)?.setAttribute('aria-current', 'date');
+</script>
+
+<style>
+  table { width: 100%; border-collapse: collapse; margin-top: 2rem; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; font-weight: 400; padding: 0.6rem 0.9rem; }
+  td { text-align: right; }
+  tr[aria-current] { background: var(--pine); color: var(--white); }
+  tr[aria-current] :is(th, td) { font-weight: 700; }
+  th { border-radius: 0.5rem 0 0 0.5rem; } td { border-radius: 0 0.5rem 0.5rem 0; }
+</style>

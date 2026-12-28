@@ -6,8 +6,9 @@ import { site, tel } from '../site';
     <div>
       <h2>Broken tooth? Sudden pain?</h2>
       <p>Call us right away. For a broken tooth, a sports injury, a lost crown or intense pain, we do our best to see you the same day.</p>
+      <p class="more"><a href="/emergency/">What to do in a dental emergency</a></p>
     </div>
-    <a href={tel(site.phone)}><span>Call the clinic</span>{site.phone}</a>
+    <a class="call" href={tel(site.phone)}><span>Call the clinic</span>{site.phone}</a>
   </div>
 </section>
 
@@ -15,8 +16,9 @@ import { site, tel } from '../site';
   section { background: var(--blush); padding-block: clamp(3.5rem, 6vw, 5.5rem); }
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 4rem; align-items: center; }
   p { margin-top: 1rem; max-width: 52ch; }
-  a { font: 800 clamp(2.4rem, 5vw, 4.25rem)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration-thickness: 3px; text-underline-offset: 0.14em; }
-  a:hover { text-decoration-thickness: 6px; }
-  a span { display: block; width: max-content; font: 600 1.125rem var(--body); letter-spacing: 0; margin-bottom: 0.5rem; }
+  .more { font-weight: 600; }
+  .call { font: 800 clamp(2.4rem, 5vw, 4.25rem)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration-thickness: 3px; text-underline-offset: 0.14em; }
+  .call:hover { text-decoration-thickness: 6px; }
+  .call span { display: block; width: max-content; font: 600 1.125rem var(--body); letter-spacing: 0; margin-bottom: 0.5rem; }
   @media (max-width: 62rem) { .grid { grid-template-columns: 1fr; } }
 </style>

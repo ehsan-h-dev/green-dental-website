@@ -1,32 +1,24 @@
 ---
-import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
+import Page from '../layouts/Page.astro';
 import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
-import About from '../components/About.astro';
-import Results from '../components/Results.astro';
-import Children from '../components/Children.astro';
 import Emergency from '../components/Emergency.astro';
+import About from '../components/About.astro';
+import Children from '../components/Children.astro';
 import Reviews from '../components/Reviews.astro';
-import Visit from '../components/Visit.astro';
-import Booking from '../components/Booking.astro';
-import Footer from '../components/Footer.astro';
+import VisitShort from '../components/VisitShort.astro';
+import BookBand from '../components/BookBand.astro';
 ---
-<Base
+<Page
   title="Green Dental Care | Family and cosmetic dentist in North York"
   description="Dr. Zahra Hosseini's family and cosmetic dental practice on Sheppard Avenue East in North York. Call 416-222-1666 or request an appointment."
 >
-  <Header />
-  <main id="main">
-    <Hero />
-    <Services />
-    <About />
-    <Results />
-    <Children />
-    <Emergency />
-    <Reviews />
-    <Visit />
-    <Booking />
-  </main>
-  <Footer />
-</Base>
+  <Hero />
+  <Services />
+  <Emergency />
+  <About />
+  <Children />
+  <Reviews />
+  <VisitShort />
+  <BookBand />
+</Page>

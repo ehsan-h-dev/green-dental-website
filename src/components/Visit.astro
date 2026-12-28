@@ -1,22 +1,12 @@
 ---
-import { site, tel, hours, formatHour } from '../site';
-const week = [...hours.slice(1), hours[0]];
+import { site, tel } from '../site';
+import Hours from './Hours.astro';
 ---
 <section id="visit">
   <div class="wrap grid">
     <div class="info">
       <h2>Hours and location</h2>
-      <table>
-        <caption class="visually-hidden">Opening hours</caption>
-        <tbody>
-          {week.map((h) => (
-            <tr data-day={hours.indexOf(h)}>
-              <th scope="row">{h.day}</th>
-              <td>{h.open === null ? 'Closed' : `${formatHour(h.open)} to ${formatHour(h.close!)}`}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <Hours />
       <address>
         <p><strong>{site.street}</strong><br />{site.city}</p>
         <p>Phone <a href={tel(site.phone)}>{site.phone}</a> or <a href={tel(site.phone2)}>{site.phone2}</a><br />
@@ -52,20 +42,9 @@ const week = [...hours.slice(1), hours[0]];
   </div>
 </section>
 
-<script>
-  const day = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Toronto' })).getDay();
-  document.querySelector(`#visit tr[data-day="${day}"]`)?.setAttribute('aria-current', 'date');
-</script>
-
 <style>
   section { background: var(--mint-pale); padding-block: var(--section); }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem clamp(2rem, 7vw, 7rem); }
-  table { width: 100%; border-collapse: collapse; margin-top: 2rem; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; font-weight: 400; padding: 0.6rem 0.9rem; }
-  td { text-align: right; }
-  tr[aria-current] { background: var(--pine); color: var(--white); }
-  tr[aria-current] :is(th, td) { font-weight: 700; }
-  th { border-radius: 0.5rem 0 0 0.5rem; } td { border-radius: 0 0.5rem 0.5rem 0; }
   address { font-style: normal; margin-top: 2rem; padding-inline: 0.9rem; display: grid; gap: 1rem; }
   .map svg { width: 100%; height: auto; border-radius: 0.75rem; }
   .map p { margin: 1rem 0 1.25rem; }

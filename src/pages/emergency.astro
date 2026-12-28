@@ -1,0 +1,50 @@
+---
+import Page from '../layouts/Page.astro';
+import Hours from '../components/Hours.astro';
+import { site, tel } from '../site';
+const reasons = [
+  ['A broken tooth', 'Call us even if it does not hurt yet.'],
+  ['A sports injury', 'Tell us what happened and which teeth were hit.'],
+  ['A lost crown', 'Keep the crown if you have it, and bring it with you.'],
+  ['Sudden, intense pain', 'Tell us where it hurts and when it started.'],
+];
+---
+<Page title="Dental emergency in North York | Green Dental Care" description="Broken tooth, lost crown, sports injury or sudden pain? Call Green Dental Care in North York at 416-222-1666. We do our best to see you the same day.">
+  <section class="alert">
+    <div class="wrap">
+      <h1>Dental emergency? Call us now.</h1>
+      <p class="lead">Waiting two weeks for an appointment is not an option when you are in pain. We do our best to see our patients’ emergencies the same day.</p>
+      <a class="call" href={tel(site.phone)}>{site.phone}</a>
+      <p>Line busy? Try <a href={tel(site.phone2)}>{site.phone2}</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>When to call</h2>
+    <dl class="rows">{reasons.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+  </section>
+
+  <section class="hours">
+    <div class="wrap grid">
+      <div><h2>When we are open</h2><Hours /></div>
+      <div class="hospital">
+        <h2>When to go to the hospital</h2>
+        <p>Call 911 or go to the nearest emergency department if you have trouble breathing or swallowing, bleeding that will not stop, or a serious injury to your head or face.</p>
+        <a class="button" href={site.directions} target="_blank" rel="noopener">Directions to the clinic<span class="visually-hidden"> in Google Maps (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .alert { background: var(--blush); padding-block: clamp(3rem, 6vw, 5.5rem); }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.75rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .lead { margin-top: 1.4rem; font-size: clamp(1.15rem, 1.6vw, 1.375rem); line-height: 1.5; max-width: 50ch; }
+  .call { display: inline-block; margin-block: 1.75rem 1rem; font: 800 clamp(2.9rem, 9vw, 6.5rem)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration-thickness: 4px; text-underline-offset: 0.12em; }
+  .rows { margin-top: 2.5rem; }
+  .hours { background: var(--mint-pale); padding-block: var(--section); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem clamp(2rem, 7vw, 7rem); }
+  .hours h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+  .hospital p { margin-block: 2rem 1.75rem; }
+  @media (max-width: 56rem) { .grid { grid-template-columns: 1fr; } .hospital p { margin-top: 1rem; } }
+</style>

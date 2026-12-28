@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import PageHead from '../../components/PageHead.astro';
+import BookBand from '../../components/BookBand.astro';
+import { services, servicePath } from '../../services';
+---
+<Page title="Dental services in North York | Green Dental Care" description="Checkups, fillings, crowns, bridges, implants, dentures, whitening, veneers, clear braces and children's dentistry at Green Dental Care in North York.">
+  <PageHead title="Our services" lead="Care for every age, from a first checkup to a full set of dentures. Choose what sounds closest to what you need." />
+  <div class="wrap section list">
+    {services.map((s) => (
+      <article>
+        <Image src={s.img} alt="" quality={90} />
+        <div>
+          <h2><a href={servicePath(s.slug)}>{s.name}</a></h2>
+          <p>{s.short}</p>
+        </div>
+        <ul>{s.treatments.map((t) => <li>{t.name}</li>)}</ul>
+      </article>
+    ))}
+    <p class="other">In pain right now? See <a href="/emergency/">dental emergencies</a>. Nervous about your visit? Read about <a href="/new-patients/#nervous">sedation with nitrous oxide</a>.</p>
+  </div>
+  <BookBand title="Not sure what you need?" text="You don’t have to know before you call. Tell us what is bothering you and we will take it from there." />
+</Page>
+
+<style>
+  .list { padding-top: clamp(2rem, 4vw, 3.5rem); }
+  article { position: relative; display: grid; grid-template-columns: 13rem minmax(0, 6fr) minmax(0, 4fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); padding-block: 2.25rem; border-bottom: 2px solid var(--mint); }
+  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.75rem; }
+  h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  h2 a { text-decoration-color: var(--emerald); text-decoration-thickness: 2px; }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  article:hover h2 { color: var(--leaf); }
+  article p { margin-top: 0.8rem; max-width: 44ch; }
+  ul { list-style: none; }
+  li { padding-block: 0.15rem; }
+  .other { margin-top: 2.5rem; }
+  @media (max-width: 62rem) { article { grid-template-columns: 11rem minmax(0, 1fr); } ul { grid-column: 2; } }
+  @media (max-width: 40rem) { article { grid-template-columns: 1fr; gap: 1rem; } ul { grid-column: 1; } img { aspect-ratio: 16 / 9; } }
+</style>

@@ -1,0 +1,18 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import Booking from '../components/Booking.astro';
+import Visit from '../components/Visit.astro';
+import { site, tel } from '../site';
+---
+<Page title="Contact and booking | Green Dental Care, North York" description="Request an appointment at Green Dental Care, 280 Sheppard Ave East, Suite 213, North York. Call 416-222-1666. Opening hours, map and parking.">
+  <PageHead title="Contact and booking" lead="Send a request below, or call us and we will find a time together.">
+    <p class="call"><a href={tel(site.phone)}>{site.phone}</a></p>
+  </PageHead>
+  <Booking />
+  <Visit />
+</Page>
+
+<style>
+  .call { margin-top: 1.5rem; font: 700 clamp(1.8rem, 3.5vw, 2.6rem)/1.1 var(--display); font-variant-numeric: tabular-nums; }
+</style>
