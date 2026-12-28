@@ -36,8 +36,8 @@ const inServices = serviceLinks.some(([, href]) => href === path);
       <summary>Menu</summary>
       <nav aria-label="Mobile">
         <a href="/" aria-current={here('/')}>Home</a>
-        <details class="sub" open={inServices}>
-          <summary>Services
+        <details class="sub">
+          <summary class:list={{ current: inServices }}>Services
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 9c4 7 12 7 16 0" /></svg>
           </summary>
           {serviceLinks.map(([label, href]) => <a href={href} aria-current={here(href)}>{label}</a>)}
@@ -76,6 +76,11 @@ const inServices = serviceLinks.some(([, href]) => href === path);
     });
     document.addEventListener('click', (e) => {
       if (!menu.contains(e.target as Node)) menu.open = false;
+    });
+    // The Services list starts closed each time the menu is opened again.
+    menu.addEventListener('toggle', () => {
+      const sub = menu.querySelector('details');
+      if (!menu.open && sub) sub.open = false;
     });
     // Tabbing past the last link closes the desktop dropdown.
     menu.addEventListener('focusout', (e) => {
@@ -116,7 +121,7 @@ const inServices = serviceLinks.some(([, href]) => href === path);
     .menu nav a { font: 600 1.5rem/1.2 var(--display); text-decoration: none; padding: 0.8rem 0; border-bottom: 1px solid var(--mint); }
   }
   @media (max-width: 80rem) {
-    .menu nav [aria-current] { color: var(--leaf); }
+    .menu nav [aria-current], .sub .current { color: var(--leaf); }
     .sub { border-bottom: 1px solid var(--mint); }
     .sub summary { display: flex; justify-content: space-between; align-items: center; list-style: none; cursor: pointer; font: 600 1.5rem/1.2 var(--display); padding: 0.8rem 0; }
     .menu nav .sub a { display: block; font: 400 1.125rem/1.3 var(--body); padding: 0.7rem 0 0.7rem 1.1rem; border: 0; }
