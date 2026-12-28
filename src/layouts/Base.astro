@@ -1,15 +1,11 @@
 ---
-import { getImage } from 'astro:assets';
 import '../styles/global.css';
-import woman from '../assets/hero-woman.png';
 import { site } from '../site';
 interface Props { title: string; description: string; /** Unconfirmed content: keep it out of search engines. */ draft?: boolean }
 const { title, description, draft = false } = Astro.props;
 
 // Link previews need full addresses; the domain comes from `site` in astro.config.mjs.
 const full = (path: string) => new URL(path, Astro.site).href;
-// JPEG, because not every app that shows previews reads WebP.
-const share = await getImage({ src: woman, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 85 });
 ---
 <!doctype html>
 <html lang="en-CA">
@@ -27,11 +23,11 @@ const share = await getImage({ src: woman, width: 1200, height: 630, fit: 'cover
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={full(Astro.url.pathname)} />
-    <meta property="og:image" content={full(share.src)} />
-    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image" content={full('/share.png')} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A woman smiling over her shoulder" />
+    <meta property="og:image:alt" content={`${site.name} logo`} />
     {/* X reads the title, description and image from the Open Graph tags above. */}
     <meta name="twitter:card" content="summary_large_image" />
   </head>
