@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import reza from '../assets/reviewer-reza.jpg';
+import samera from '../assets/reviewer-samera.jpg';
+import pouya from '../assets/reviewer-pouya.jpg';
+
+// Real Google reviews, copied word for word. Do not edit the wording.
+// LAUNCH BLOCKER: RCDSO advertising rules restrict testimonials; see CLAUDE.md.
+const mapsUrl = (id: string) =>
+  `https://www.google.com/maps/reviews/@43.7645492,-79.3987579,774m/data=!3m2!1e3!4b1!4m6!14m5!1m4!2m3!1s${id}!2m1!1s0x0:0xd0f6ed92a1be947f?hl=en-US`;
+
+// Google only shows relative dates ("4 months ago"), so `date` is approximate:
+// worked back from what Google showed on 2026-12-28. The script keeps the label current.
+const ago = (date: string) => {
+  const months = Math.max(1, Math.floor((Date.now() - Date.parse(date)) / 2_629_800_000));
+  const [n, unit] = months < 12 ? [months, 'month'] : [Math.floor(months / 12), 'year'];
+  return `${n === 1 ? 'a' : n} ${unit}${n === 1 ? '' : 's'} ago`;
+};
+
+const reviews = [
+  {
+    name: 'Reza Jahadi', photo: reza, date: '2026-08-20',
+    url: mapsUrl('Ci9DQUlRQUNvZENodHljRjlvT2tZMVNsUmtSM1k0ZVRWaFJsRmZjWHB6VUROT1JWRRAB'),
+    text: [
+      'I’ve had a great experience with Dr. Zahra Hosseini. She is very kind, caring, and highly skilled. I’ve visited several dental clinics before, but none of them provided the same level of care and quality.',
+      'Dr. Hosseini has done root canals and fillings on several of my teeth, and every procedure was done very carefully, cleanly, and professionally.',
+      'The most important part, she truly cares about her patients and I really appreciate her support!',
+      'The clinic staff are also very kind, professional, and respectful. They always do their best to find the earliest and most convenient appointment time. I’m extremely happy with both Dr. Hosseini and the clinic, and I highly recommend them!',
+    ],
+  },
+  {
+    name: 'Samera', photo: samera, date: '2026-09-20', edited: true,
+    url: mapsUrl('Ci9DQUlRQUNvZENodHljRjlvT2tWM1JHY3hhMTlOU1U1SFgwVjVTR2xPYlhGaE1XYxAB'),
+    text: ['I was in Dr. Hosseini office today for cleaning, best experience ever, no bleeding at all during my visit. I really appreciate hygienist the lady who done my cleaning and the staff and specially Dr. Hosseini.'],
+  },
+  {
+    name: 'Pouya Solati', photo: pouya, date: '2026-09-20',
+    url: mapsUrl('Ci9DQUlRQUNvZENodHljRjlvT2pkTGMzZGtUVUkyZFhkc2VtYzVMWEF3VDFSaVFuYxAB'),
+    text: ['I’m very happy with the atmosphere of the clinic and the friendly and welcoming staff. Dr. Hosseini is very thorough, professional, and kind. I’ve had a great experience here and would highly recommend this clinic to everyone!'],
+  },
+];
+const star = 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z';
+---
+<section class="wrap" id="reviews">
+  <h2>What patients say</h2>
+  <div class="reviews">
+    {reviews.map((r, i) => {
+      const paragraphs = r.text.join('\n\n');
+      return (
+        <article class="card">
+          <header class="who">
+            <Image src={r.photo} alt="" width={120} height={120} quality={90} class="photo" />
+            <div>
+              <h3>{r.name}</h3>
+              <p class="date">{r.edited && 'Edited '}<time data-date={r.date}>{ago(r.date)}</time></p>
+            </div>
+            <a class="google" href={r.url} target="_blank" rel="noopener">
+              <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" /><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" /><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" /><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" /></svg>
+              <span class="visually-hidden">{r.name}’s review on Google (opens in a new tab)</span>
+            </a>
+          </header>
+          <svg class="stars" viewBox="0 0 120 24" width="130" height="26" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" role="img" aria-label="Rated 5 out of 5 stars">
+            {[0, 1, 2, 3, 4].map((n) => <path d={star} transform={`translate(${n * 24})`} />)}
+          </svg>
+          <blockquote cite={r.url}><p class="excerpt">{r.text.join(' ')}</p></blockquote>
+          <button type="button" class="more" aria-haspopup="dialog" data-dialog={`review-${i}`}>Read more<span class="visually-hidden"> of {r.name}’s review</span></button>
+          <dialog tabindex="-1" id={`review-${i}`} aria-label={`${r.name}’s review`}>
+            <p class="dialog-name">{r.name}</p>
+            <blockquote cite={r.url}><p class="full">{paragraphs}</p></blockquote>
+            <div class="actions">
+              <a href={r.url} target="_blank" rel="noopener">Read on Google<span class="visually-hidden"> (opens in a new tab)</span></a>
+              <form method="dialog"><button class="button">Close</button></form>
+            </div>
+          </dialog>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('#reviews .card').forEach((card) => {
+    const excerpt = card.querySelector<HTMLElement>('.excerpt')!;
+    const more = card.querySelector<HTMLElement>('.more')!;
+    const dialog = card.querySelector('dialog')!;
+    more.addEventListener('click', () => {
+      dialog.showModal();
+      // Focus would land on the link at the end and scroll a long review to the bottom.
+      dialog.focus();
+      dialog.scrollTop = 0;
+    });
+    // A click on the dialog element itself, not its contents, is a click on the backdrop or padding.
+    dialog.addEventListener('click', (e) => {
+      const b = dialog.getBoundingClientRect();
+      const inside = e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
+      if (e.target === dialog && !inside) dialog.close();
+    });
+    // Hide "Read more" when the whole review already fits; it keeps its space so cards stay equal.
+    new ResizeObserver(() => {
+      more.style.visibility = excerpt.scrollHeight > excerpt.clientHeight + 2 ? '' : 'hidden';
+    }).observe(excerpt);
+  });
+
+  // Same rule as ago() above, so labels stay right between builds.
+  document.querySelectorAll<HTMLElement>('#reviews time').forEach((t) => {
+    const months = Math.max(1, Math.floor((Date.now() - Date.parse(t.dataset.date!)) / 2_629_800_000));
+    const [n, unit] = months < 12 ? [months, 'month'] : [Math.floor(months / 12), 'year'];
+    t.textContent = `${n === 1 ? 'a' : n} ${unit}${n === 1 ? '' : 's'} ago`;
+  });
+</script>
+
+<style>
+  section { padding-block: var(--section); }
+  .reviews { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.75rem; }
+  .card { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 2.2vw, 1.875rem); border-radius: 1.125rem; background: var(--white); box-shadow: 0 4px 18px rgb(11 58 42 / 0.13); }
+  .who { display: flex; align-items: center; gap: 1rem; width: 100%; }
+  .who > div { flex: 1; min-width: 0; }
+  .photo { flex: none; width: 3.75rem; height: 3.75rem; border-radius: 50%; object-fit: cover; }
+  h3, .dialog-name { font: 600 1.3125rem/1.25 var(--display); letter-spacing: 0; }
+  .date { color: var(--muted); font-size: 1rem; line-height: 1.4; white-space: nowrap; }
+  .google { flex: none; align-self: flex-start; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: -0.4rem -0.4rem 0 -0.4rem; border-radius: 50%; }
+  .google:hover { background: var(--mint-pale); }
+  .stars { flex: none; margin: 1.1rem 0 0.7rem -0.15rem; color: #ffbb29; /* Google Maps' star colour */ }
+  .excerpt { height: 4lh; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; }
+  .more { min-height: 2.75rem; margin: 0.35rem 0 -0.6rem; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+  .more:hover { color: var(--leaf); text-decoration: underline; text-underline-offset: 0.2em; }
+  dialog { width: min(38rem, calc(100vw - 2.5rem)); max-height: calc(100dvh - 2.5rem); padding: clamp(1.5rem, 4vw, 2.5rem); border: 0; border-radius: 1.125rem; color: var(--pine); overscroll-behavior: contain; }
+  dialog:focus-visible { outline: none; }
+  dialog::backdrop { background: rgb(11 58 42 / 0.6); }
+  .full { margin-top: 1rem; white-space: pre-line; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.75rem; }
+  .actions a { color: var(--leaf); }
+  @media (max-width: 75rem) {
+    .who { gap: 0.75rem; }
+    .photo { width: 3.25rem; height: 3.25rem; }
+    .google { margin-top: -0.65rem; }
+    .google svg { width: 24px; height: 24px; }
+  }
+  @media (max-width: 62rem) { .reviews { grid-template-columns: minmax(0, 1fr); } }
+  @media (min-width: 40rem) and (max-width: 62rem) { .excerpt { height: 3lh; -webkit-line-clamp: 3; line-clamp: 3; } }
+</style>

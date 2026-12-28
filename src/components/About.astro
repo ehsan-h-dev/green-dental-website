@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import reception from '../assets/reception.jpg';
+---
+<section id="about" class="on-dark">
+  <div class="wrap grid">
+    <figure>
+      <Image src={reception} alt="The reception desk at Green Dental Care, with green wood cabinets and plants" quality={92} />
+      <figcaption>Our front desk on Sheppard Avenue East</figcaption>
+    </figure>
+    <div>
+      <h2>A dentist you can stay with for years</h2>
+      <p class="big">Choosing a dentist is a personal decision. We want to earn your trust and keep it, for you and for your family.</p>
+      <p>Our practice rests on a simple principle: high quality dental care in a stress-free atmosphere. That means a warm welcome, clear answers about treatment, prices and insurance, and an environmentally conscious office with modern technology.</p>
+      <p class="who"><strong>Dr. Zahra Hosseini, DDS, DMD</strong><br />Dental surgeon and family dentist</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section { background: var(--pine); color: var(--white); padding-block: var(--section); }
+  .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 7vw, 7rem); align-items: center; }
+  figure img { width: 100%; border-radius: 0.75rem; }
+  figcaption { margin-top: 0.8rem; font-size: 1rem; color: var(--mint); }
+  p { margin-top: 1.25rem; }
+  .big { font: 500 clamp(1.3rem, 2.1vw, 1.7rem)/1.35 var(--display); color: var(--mint); margin-top: 1.6rem; max-width: 34ch; }
+  .who { margin-top: 2rem; }
+  .who strong { font: 700 1.35rem var(--display); }
+  @media (max-width: 56rem) { .grid { grid-template-columns: 1fr; } figure { order: 1; } }
+</style>

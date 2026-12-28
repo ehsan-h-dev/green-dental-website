@@ -1,0 +1,15 @@
+---
+import { site } from '../site';
+---
+<footer class="on-dark">
+  <div class="wrap">
+    <p><strong>{site.name}</strong><br />{site.street}, {site.city}</p>
+    <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--pine); color: var(--mint); padding-bottom: 2.5rem; font-size: 1rem; }
+  .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; }
+  @media (max-width: 48rem) { footer { padding-bottom: 6.5rem; } }
+</style>

@@ -1,0 +1,54 @@
+---
+import { site, tel } from '../site';
+---
+<section id="book" class="on-dark">
+  <div class="wrap grid">
+    <div>
+      <h2>Request an appointment</h2>
+      <p>Tell us when suits you and we will call to confirm a time. In a hurry? Call <a href={tel(site.phone)}>{site.phone}</a>.</p>
+    </div>
+    <form>
+      <label>Name<input name="name" autocomplete="name" required /></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" required /></label>
+      <label class="full">Email (optional)<input name="email" type="email" autocomplete="email" /></label>
+      <label>Preferred date<input name="date" type="date" /></label>
+      <label>Time of day
+        <select name="time"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening (Tuesday)</option></select>
+      </label>
+      <label class="full">Anything we should know? (optional)<textarea name="comments" rows="3"></textarea></label>
+      <div class="full">
+        <button class="button" type="submit">Request an appointment</button>
+        <p class="status" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  // PROTOTYPE: the form is not connected yet, so it must never look as if it was sent.
+  const form = document.querySelector<HTMLFormElement>('#book form')!;
+  form.elements.namedItem('date') instanceof HTMLInputElement &&
+    ((form.elements.namedItem('date') as HTMLInputElement).min = new Date().toLocaleDateString('en-CA'));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.querySelector('.status')!.textContent =
+      'This is a prototype, so nothing was sent. Please call 416-222-1666 to book.';
+  });
+</script>
+
+<style>
+  section { background: var(--pine); color: var(--white); padding-block: var(--section); }
+  .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 7vw, 7rem); }
+  .grid > div p { margin-top: 1.25rem; max-width: 36ch; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .full { grid-column: 1 / -1; }
+  label { display: grid; gap: 0.4rem; font-weight: 600; min-width: 0; }
+  input, select, textarea { width: 100%; min-width: 0; min-height: 3.25rem; padding: 0.7rem 0.9rem; border: 2px solid transparent; border-radius: 0.5rem; background: var(--white); color: var(--pine); font: 400 1.125rem var(--body); caret-color: var(--leaf); }
+  textarea { resize: vertical; }
+  .button { background: var(--mint); border-color: var(--mint); color: var(--pine); }
+  .button:hover { background: var(--white); border-color: var(--white); }
+  .status { font-weight: 600; color: var(--blush); }
+  .status:not(:empty) { margin-top: 1rem; }
+  @media (max-width: 56rem) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 30rem) { form { grid-template-columns: 1fr; } .button { width: 100%; } }
+</style>
