@@ -1,0 +1,29 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import { site, tel, bookPath } from '../site';
+---
+<Page title="Page not found | Green Dental Care, North York" description="This page could not be found on the Green Dental Care website.">
+  <PageHead title="We can’t find that page" lead="The address may be mistyped, or the page may have moved.">
+    <div class="actions">
+      <a class="button" href="/">Go to the home page</a>
+      <a class="button quiet" href={bookPath}>Request an appointment</a>
+    </div>
+  </PageHead>
+
+  <section class="wrap section">
+    <h2>Looking for something?</h2>
+    <ul>
+      <li><a class="go" href="/services/">Our services</a></li>
+      <li><a class="go" href="/emergency/">Dental emergencies</a></li>
+      <li><a class="go" href="/new-patients/">New patients</a></li>
+      <li><a class="go" href="/contact/">Contact and directions</a></li>
+    </ul>
+    <p>You can also call us at <a href={tel(site.phone)}>{site.phone}</a>.</p>
+  </section>
+</Page>
+
+<style>
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  ul { list-style: none; display: grid; justify-items: start; gap: 0.4rem; margin-block: 1.75rem; }
+</style>
