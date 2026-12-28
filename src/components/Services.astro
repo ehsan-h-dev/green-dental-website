@@ -37,7 +37,51 @@ const needs = [
       </details>
     ))}
   </div>
+  <!-- Phones start with every option closed. Inline, so it runs before the first paint. -->
+  <script is:inline>
+    if (matchMedia('(max-width: 48rem)').matches) document.querySelector('#services details[open]')?.removeAttribute('open');
+  </script>
 </section>
+
+<script>
+  // Opening an option scrolls the page just far enough to show all of it, but never
+  // so far that its heading goes under the header. This also makes up for the option
+  // above closing, which would otherwise pull the clicked heading off the screen.
+  const header = document.querySelector('header')!;
+  const thumbbar = document.querySelector<HTMLElement>('.thumbbar')!; // phones only; height 0 elsewhere
+  let frame = 0;
+  const release = () => cancelAnimationFrame(frame);
+  // Let go as soon as the visitor scrolls for themselves.
+  addEventListener('wheel', release, { passive: true });
+  addEventListener('touchstart', release, { passive: true });
+
+  document.querySelectorAll<HTMLElement>('#services summary').forEach((summary) => {
+    summary.addEventListener('click', () => {
+      release();
+      const option = summary.parentElement as HTMLDetailsElement;
+      if (option.open) return;
+      const from = summary.getBoundingClientRect().top;
+      const start = performance.now();
+      const glide = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
+      let to: number | undefined;
+      const step = (now: number) => {
+        if (to === undefined) {
+          // Measured once open: the body has its full height even while it is still unfolding.
+          const height = summary.offsetHeight + option.querySelector<HTMLElement>('.body')!.offsetHeight;
+          const lowest = innerHeight - thumbbar.offsetHeight - height - 8;
+          to = Math.max(Math.min(from, lowest), header.getBoundingClientRect().bottom);
+        }
+        const t = glide ? Math.min(Math.max((now - start) / glide, 0), 1) : 1;
+        const want = from + (to - from) * (1 - (1 - t) ** 3);
+        const drift = summary.getBoundingClientRect().top - want;
+        if (Math.abs(drift) >= 1) scrollBy({ top: drift, behavior: 'instant' });
+        // Keep correcting until the 0.45s open and close have finished.
+        if (now - start < 700) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    });
+  });
+</script>
 
 <style>
   section { padding-block: var(--section); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); }
