@@ -41,7 +41,7 @@ import { site, tel, hours, bookPath } from '../site';
   const t = hours[day];
   if (t.open !== null && time < t.close) {
     el.textContent = time >= t.open
-      ? `Open now until ${formatHour(t.close)}`
+      ? `Open today until ${formatHour(t.close)}`
       : `Open today from ${formatHour(t.open)} to ${formatHour(t.close)}`;
   } else {
     let n = 1;
