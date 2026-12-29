@@ -10,11 +10,11 @@ export interface Service {
   slug: string;
   /** Page heading and menu label. */
   name: string;
-  /** The same thing in a patient's words, used on the homepage. */
-  need: string;
+  /** A few of its treatments, shown under the name on the homepage. */
+  includes: string;
   img: ImageMetadata;
   alt: string;
-  /** One or two sentences for the homepage and the services page. */
+  /** One or two sentences for the services page. */
   short: string;
   lead: string;
   treatments: { name: string; text: string }[];
@@ -31,7 +31,7 @@ export const services: Service[] = [
   {
     slug: 'checkups',
     name: 'Checkups and gum care',
-    need: 'I need a checkup',
+    includes: 'Cleanings and exams',
     img: cleaning,
     alt: 'A patient having her teeth examined',
     short: 'Regular visits every six months keep small problems small. We examine, clean and talk you through what we see.',
@@ -48,7 +48,7 @@ export const services: Service[] = [
   {
     slug: 'damaged-teeth',
     name: 'Damaged teeth',
-    need: 'I have a damaged tooth',
+    includes: 'Fillings, crowns, root canals',
     img: xray,
     alt: 'X-ray showing teeth with crowns',
     short: 'A small cavity may only need a filling. A broken or badly decayed tooth can often be rebuilt with a crown.',
@@ -72,7 +72,7 @@ export const services: Service[] = [
   {
     slug: 'missing-teeth',
     name: 'Missing teeth',
-    need: 'I have missing teeth',
+    includes: 'Bridges, implants, dentures',
     img: bridge,
     alt: 'Diagram of a dental bridge fitting over two neighbouring teeth',
     short: 'Bridges, implants and dentures can fill a gap. They also help stop the teeth beside it from drifting.',
@@ -97,7 +97,7 @@ export const services: Service[] = [
   {
     slug: 'brighter-smile',
     name: 'Brighter smile',
-    need: 'I want a brighter smile',
+    includes: 'Whitening and veneers',
     img: shade,
     alt: 'A shade guide held beside a patient’s teeth',
     short: 'From whitening to veneers, we start with how you would like your teeth to look, then match the shade to you.',
@@ -113,7 +113,7 @@ export const services: Service[] = [
   {
     slug: 'straighter-teeth',
     name: 'Straighter teeth',
-    need: 'I want straighter teeth',
+    includes: 'Clear braces, orthodontics',
     img: braces,
     alt: 'A smile with clear braces',
     short: 'Clear braces are a quieter option for adults who never wanted to wear metal ones.',
@@ -128,7 +128,7 @@ export const services: Service[] = [
   {
     slug: 'children',
     name: 'Children',
-    need: 'My child needs a dentist',
+    includes: 'Checkups, fluoride, sealants',
     img: child,
     alt: 'A boy having his teeth checked with a small mirror',
     short: 'Checkups, prevention and repairs, from staff trained to help children stay calm and comfortable.',

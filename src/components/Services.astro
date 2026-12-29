@@ -1,113 +1,328 @@
 ---
 import { Image } from 'astro:assets';
-import room from '../assets/treatment-room.jpg';
+import art from '../assets/tooth-glow.webp';
 import { services, servicePath } from '../services';
 
-// Children have their own section further down the homepage.
-const needs = [
-  ...services.filter((s) => s.slug !== 'children').map((s) => ({
-    need: s.need, img: s.img, alt: s.alt, text: s.short, href: servicePath(s.slug), link: `More about ${s.name.toLowerCase()}`,
-  })),
-  { need: 'I’m nervous about the dentist', img: room, alt: 'A bright dental treatment room',
-    text: 'Tell us when you call. We can offer nitrous oxide, a light sedation that helps you relax while you stay awake.',
-    href: '/new-patients/#nervous', link: 'More for nervous patients' },
-];
+// One line drawing per service, on a 24 x 24 grid.
+const tooth = 'M12 5.5C10.5 4 9 3.5 7.5 3.5C5.3 3.5 4 5.3 4 8c0 2.2 1 3.3 1.5 5.5S6.3 20.5 8 20.5c1.8 0 1.6-5.5 4-5.5s2.2 5.5 4 5.5c1.700 0 2-4.800 2.500-7S20 10.200 20 8c0-2.700-1.300-4.500-3.500-4.500c-1.500 0-3 .5-4.500 2z';
+const icons: Record<string, string> = {
+  checkups: tooth,
+  'damaged-teeth': `${tooth}M12.5 5.7L10.5 9l3 2l-1.500 3`,
+  'missing-teeth': 'M6 8c0-6 4-5 6-4c2-1 6-2 6 4zM9 11h6M9.500 14h5M10 17h4M10.500 8v10.500L12 21l1.500-2.500V8',
+  'brighter-smile': 'M3 11c3 9 15 9 18 0c-6 3-12 3-18 0zM12 2.500v4M10 4.500h4M5 5v3M3.500 6.500h3M19 5v3M17.500 6.500h3',
+  'straighter-teeth': 'M2 12h20M4 9.500h3v5H4zM10.500 9.500h3v5h-3zM17 9.500h3v5h-3z',
+  children: 'M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0zM8 14.500c2 3 6 3 8 0M9 10h.01M15 10h.01M12 3c-1.500 2 0 4 2 3',
+};
 ---
-<section id="services" class="wrap">
-  <div class="intro">
-    <h2>What brings you in?</h2>
-    <p>General and cosmetic dentistry in one office. Pick what sounds like you.</p>
-    <p><a class="go" href="/services/">See all services</a></p>
-    <p class="cdcp"><strong>We accept the Canadian Dental Care Plan (CDCP).</strong> <a href="/new-patients/#cdcp">How the plan works</a></p>
-  </div>
-  <div class="list">
-    {needs.map((s, i) => (
-      <details name="services" open={i === 0}>
-        <summary>
-          <h3>{s.need}</h3>
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 9c4 7 12 7 16 0" /></svg>
-        </summary>
-        <div class="body">
-          <div class="text">
-            <p>{s.text}</p>
-            <a class="go" href={s.href}>{s.link}</a>
-          </div>
-          <Image src={s.img} alt={s.alt} quality={88} />
+<section id="services" aria-labelledby="services-title">
+  <div class="banner on-dark">
+    <div class="layout">
+      <div class="art">
+        <div class="stage">
+          <Image src={art} alt="" widths={[900, 1600]} sizes="100rem" quality={90} />
+          <canvas aria-hidden="true"></canvas>
         </div>
-      </details>
-    ))}
+      </div>
+
+      <div class="intro">
+        <p class="eyebrow">Our services</p>
+        <h2 id="services-title">Comprehensive <span>Dental Care</span></h2>
+        <p class="lead">From routine cleanings to advanced cosmetic treatments, we’re here for your healthiest smile.</p>
+        <a class="explore" href="/services/">Explore Our Services <span aria-hidden="true">→</span></a>
+        <p class="cdcp"><strong>We accept the Canadian Dental Care Plan (CDCP).</strong> <a href="/new-patients/#cdcp">How the plan works</a></p>
+      </div>
+
+      <ul class="list">
+        {services.map((s) => (
+          <li>
+            <a href={servicePath(s.slug)}>
+              <span class="icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[s.slug]} /></svg>
+              </span>
+              <span class="label"><strong>{s.name}</strong> <span>({s.includes})</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Shown by the script, only when there is motion to pause. -->
+      <button class="pause" type="button" aria-label="Pause animation" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path class="bars" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" />
+          <path class="play" d="M8 5l11 7l-11 7z" />
+        </svg>
+      </button>
+    </div>
+
+    <svg class="swoosh" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="services-swoosh" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#3fae4a" stop-opacity="0" />
+          <stop offset="1" stop-color="#c8f5b0" stop-opacity=".9" />
+        </linearGradient>
+      </defs>
+      <path d="M0 30C28 19 45 28 68 18S92 4 100 2V30Z" fill="url(#services-swoosh)" />
+    </svg>
   </div>
-  <!-- Phones start with every option closed. Inline, so it runs before the first paint. -->
-  <script is:inline>
-    if (matchMedia('(max-width: 48rem)').matches) document.querySelector('#services details[open]')?.removeAttribute('open');
-  </script>
 </section>
 
 <script>
-  // Opening an option scrolls the page just far enough to show all of it, but never
-  // so far that its heading goes under the header. This also makes up for the option
-  // above closing, which would otherwise pull the clicked heading off the screen.
-  const header = document.querySelector('header')!;
-  const thumbbar = document.querySelector<HTMLElement>('.thumbbar')!; // phones only; height 0 elsewhere
-  let frame = 0;
-  const release = () => cancelAnimationFrame(frame);
-  // Let go as soon as the visitor scrolls for themselves.
-  addEventListener('wheel', release, { passive: true });
-  addEventListener('touchstart', release, { passive: true });
+  // Lights travel round the two rings and ripples spread under the tooth.
+  // Adapted from tooth-banner-wide.html. Coordinates are on a 334-unit-tall grid
+  // that matches the artwork, with x = 209 at its centre.
+  const LAP = 20; // seconds for one trip around the ring
+  const COMETS = 2; // number of lights on the ring
+  const TAIL = 0.24; // tail length (fraction of the ring)
+  const RIPPLE = 20; // seconds for one ripple to travel out
+  const WAVES = 4; // ripples visible at once
+  const STEPS = 720;
 
-  document.querySelectorAll<HTMLElement>('#services summary').forEach((summary) => {
-    summary.addEventListener('click', () => {
-      release();
-      const option = summary.parentElement as HTMLDetailsElement;
-      if (option.open) return;
-      const from = summary.getBoundingClientRect().top;
-      const start = performance.now();
-      const glide = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
-      let to: number | undefined;
-      const step = (now: number) => {
-        if (to === undefined) {
-          // Measured once open: the body has its full height even while it is still unfolding.
-          const height = summary.offsetHeight + option.querySelector<HTMLElement>('.body')!.offsetHeight;
-          const lowest = innerHeight - thumbbar.offsetHeight - height - 8;
-          to = Math.max(Math.min(from, lowest), header.getBoundingClientRect().bottom);
-        }
-        const t = glide ? Math.min(Math.max((now - start) / glide, 0), 1) : 1;
-        const want = from + (to - from) * (1 - (1 - t) ** 3);
-        const drift = summary.getBoundingClientRect().top - want;
-        if (Math.abs(drift) >= 1) scrollBy({ top: drift, behavior: 'instant' });
-        // Keep correcting until the 0.45s open and close have finished.
-        if (now - start < 700) frame = requestAnimationFrame(step);
-      };
-      frame = requestAnimationFrame(step);
-    });
+  type Point = [number, number, number];
+
+  // Ring path traced from the image: x, y, brightness (low = behind the tooth).
+  const ring: Point[] = [
+    [79.6, 181.3, 1], [89.8, 165, 1], [111.8, 151.5, 1], [152.5, 133.5, 1], [203.3, 115.2, 1], [254.2, 98.3, 1],
+    [298.2, 84.4, 1], [328.7, 71.8, 1], [344.6, 61, 1], [337.2, 51.8, 1], [315.1, 47.4, 0.9], [284.7, 46.8, 0.8],
+    [237.2, 50.8, 0.7], [189.8, 57.9, 0.65], [145.7, 66.8, 0.55], [108.4, 77.6, 0.5], [83, 90.8, 0.5], [74.2, 100.6, 0.5],
+    [81.3, 110.1, 0.4], [105, 117.2, 0.25], [152.5, 121.3, 0.08], [220.3, 118.9, 0.08], [291.4, 117.9, 0.55], [320.2, 121, 0.7],
+    [338.9, 128.1, 0.85], [344.6, 137.2, 0.9], [334.8, 152.2, 1], [305, 171.1, 1], [271.1, 185.4, 1], [230.4, 196.5, 1],
+    [189.8, 203.7, 1], [152.5, 207, 1], [115.2, 203.7, 1], [89.8, 194.2, 1],
+  ];
+
+  // Smooth the points, then space them evenly so the speed is steady.
+  function smooth(points: Point[]) {
+    const raw: Point[] = [];
+    const n = points.length;
+    for (let i = 0; i < n; i++) {
+      const a = points[(i + n - 1) % n], b = points[i], c = points[(i + 1) % n], d = points[(i + 2) % n];
+      for (let j = 0; j < 20; j++) {
+        const t = j / 20;
+        raw.push([0, 1, 2].map((k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t
+          + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t
+          + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t)) as Point);
+      }
+    }
+    raw.push(raw[0]);
+    const length = [0];
+    for (let i = 1; i < raw.length; i++) length[i] = length[i - 1] + Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]);
+    const even: Point[] = [];
+    for (let i = 0, j = 1; i < STEPS; i++) {
+      const s = (i / STEPS) * length[length.length - 1];
+      while (length[j] < s) j++;
+      const f = (s - length[j - 1]) / (length[j] - length[j - 1] || 1);
+      even.push([0, 1, 2].map((k) => raw[j - 1][k] + (raw[j][k] - raw[j - 1][k]) * f) as Point);
+    }
+    return even;
+  }
+
+  const path = smooth(ring);
+  const banner = document.querySelector<HTMLElement>('#services .banner')!;
+  const canvas = banner.querySelector('canvas')!;
+  const button = banner.querySelector<HTMLButtonElement>('.pause')!;
+  const g = canvas.getContext('2d')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // Kept here because reading still.matches on every frame can swallow its change event.
+  let reduced = still.matches;
+
+  let time = 0; // seconds of animation played, so that it resumes where it stopped
+  let last: number | undefined;
+  let request = 0;
+  let paused = false;
+  let visible = false;
+
+  function glow(x: number, y: number, r: number, a: number, squash = 1) {
+    g.save();
+    g.translate(x, y);
+    g.scale(1, squash);
+    const fill = g.createRadialGradient(0, 0, 0, 0, 0, r);
+    fill.addColorStop(0, `rgba(245,255,230,${a})`);
+    fill.addColorStop(0.3, `rgba(150,255,110,${a * 0.5})`);
+    fill.addColorStop(1, 'rgba(90,255,90,0)');
+    g.fillStyle = fill;
+    g.beginPath();
+    g.arc(0, 0, r, 0, 7);
+    g.fill();
+    g.restore();
+  }
+
+  function line(width: number, color: string) {
+    g.lineWidth = width;
+    g.strokeStyle = color;
+    g.stroke();
+  }
+
+  function comet(u: number) {
+    const head = Math.floor(u * STEPS);
+    const n = Math.floor(TAIL * STEPS);
+    for (let i = 0; i < n; i += 2) {
+      const a = path[(head - n + i + STEPS) % STEPS];
+      const b = path[(head - n + i + 2 + STEPS) % STEPS];
+      const k = (i + 2) / n;
+      const o = k * k * a[2];
+      g.beginPath();
+      g.moveTo(a[0], a[1]);
+      g.lineTo(b[0], b[1]);
+      line(3 + 8 * k, `rgba(100,255,80,${o * 0.22})`);
+      line(1 + 3 * k, `rgba(185,255,140,${o * 0.7})`);
+      line(0.4 + 1.6 * k, `rgba(255,255,250,${o})`);
+    }
+    const [x, y, brightness] = path[head % STEPS];
+    glow(x, y, 8 + 9 * brightness, brightness);
+    glow(x, y, 22 * brightness + 1, brightness * 0.8, 0.1); // thin lens flare
+  }
+
+  function ripples() {
+    const x = 213, y = 276.5;
+    for (let i = 0; i < WAVES; i++) {
+      const p = (time / RIPPLE + i / WAVES) % 1;
+      const radius = 18 + p * 360;
+      const o = Math.min(1, p * 5) * (1 - p);
+      g.beginPath();
+      g.ellipse(x, y, radius, radius * 0.115, 0, 0, Math.PI * 2);
+      line(7, `rgba(110,255,90,${o * 0.22})`);
+      line(2.6, `rgba(190,255,150,${o * 0.6})`);
+      line(1, `rgba(255,255,245,${o})`);
+    }
+    // The centre light pulses each time a ripple leaves.
+    const beat = 1 - (((time / RIPPLE) * WAVES) % 1);
+    glow(x, y, 38, 0.2 + 0.4 * beat * beat, 0.3);
+  }
+
+  function draw() {
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    if (reduced) return;
+    const scale = canvas.height / 334;
+    g.setTransform(scale, 0, 0, scale, canvas.width / 2 - 209 * scale, 0);
+    g.globalCompositeOperation = 'lighter';
+    ripples();
+    for (let i = 0; i < COMETS; i++) comet((time / LAP + i / COMETS) % 1);
+  }
+
+  function frame(now: number) {
+    if (last !== undefined) time += (now - last) / 1000;
+    last = now;
+    draw();
+    request = requestAnimationFrame(frame);
+  }
+
+  // Runs only while on screen, not paused and motion is welcome.
+  function update() {
+    cancelAnimationFrame(request);
+    last = undefined;
+    button.hidden = reduced;
+    button.classList.toggle('paused', paused);
+    button.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    if (visible && !paused && !reduced) request = requestAnimationFrame(frame);
+    else draw();
+  }
+
+  button.addEventListener('click', () => {
+    paused = !paused;
+    update();
   });
+  still.addEventListener('change', (e) => {
+    reduced = e.matches;
+    update();
+  });
+  new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
+    update();
+  }).observe(banner);
+  new ResizeObserver(() => {
+    const ratio = Math.min(devicePixelRatio || 1, 1.5);
+    canvas.width = canvas.clientWidth * ratio;
+    canvas.height = canvas.clientHeight * ratio;
+    draw();
+  }).observe(canvas);
 </script>
 
 <style>
-  section { padding-block: var(--section); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); }
-  .intro { position: sticky; top: 8rem; align-self: start; }
-  .intro p { margin-top: 1.1rem; max-width: 34ch; }
-  .intro .cdcp { margin-top: 1.75rem; padding: 1.1rem 1.3rem; border-radius: 0.75rem; background: var(--mint-pale); }
-  .body .go { margin-top: 1rem; }
-  .list { interpolate-size: allow-keywords; }
-  details { border-bottom: 2px solid var(--mint); }
-  details:first-child { border-top: 2px solid var(--mint); }
-  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; cursor: pointer; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  h3 { font-size: clamp(1.5rem, 2.7vw, 2.15rem); font-weight: 600; }
-  summary:hover h3, [open] h3 { color: var(--leaf); }
-  summary svg { flex: none; color: var(--leaf); transition: rotate 0.35s var(--ease); }
-  [open] summary svg { rotate: 180deg; }
-  details::details-content { block-size: 0; overflow: clip; transition: block-size 0.45s var(--ease), content-visibility 0.45s allow-discrete; }
-  details[open]::details-content { block-size: auto; }
-  .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: 1.5rem 2.5rem; padding: 0.35rem 0 2.25rem; }
-  .body img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.75rem; }
-  @media (max-width: 62rem) {
-    section { grid-template-columns: 1fr; }
-    .intro { position: static; }
+  .banner {
+    --lime: #a9f27c;
+    position: relative; isolation: isolate; overflow: hidden; container-type: inline-size;
+    color: var(--white);
+    background: linear-gradient(#01271e, #00271d 55%, #012f1f);
   }
-  @media (max-width: 40rem) {
-    .body { grid-template-columns: 1fr; }
-    .body img { aspect-ratio: 16 / 10; }
+
+  /* Small screens: the dimmed tooth sits behind the words, and the list follows. */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .art {
+    grid-area: 1 / 1; position: relative; overflow: hidden; pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent);
+  }
+  .stage {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    height: min(100%, 34rem); aspect-ratio: 1600 / 546; opacity: 0.3;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .stage :global(img), canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  canvas { mix-blend-mode: screen; }
+
+  .intro { grid-area: 1 / 1; position: relative; align-self: center; padding: 3.5rem var(--gutter) 2.5rem; text-align: center; }
+  .intro p { margin-inline: auto; max-width: 34ch; }
+  .eyebrow { color: var(--lime); font: 700 0.9375rem/1.2 var(--display); letter-spacing: 0.12em; text-transform: uppercase; }
+  h2 { margin-top: 0.9rem; font-size: clamp(1.9rem, 11cqw, 3.5rem); }
+  h2 span { display: block; color: var(--lime); }
+  .lead { margin-top: 1rem; }
+  .explore {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3.25rem; margin-top: 1.6rem; padding: 0.6rem 1.5rem; border-radius: 999px;
+    background: var(--lime); color: var(--pine); font: 700 1.0625rem/1.2 var(--display); text-decoration: none;
+    transition: background-color 0.2s;
+  }
+  .explore:hover { background: var(--white); }
+  .cdcp { margin-top: 1.5rem; font-size: 1rem; line-height: 1.5; }
+  .cdcp strong { display: block; }
+  .cdcp a { color: var(--lime); }
+
+  .list { position: relative; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.5rem 1.5rem; width: min(100%, 48rem); margin: 0 auto; padding: 0.5rem var(--gutter) 4rem; }
+  .list a { display: flex; align-items: center; gap: 1rem; padding: 0.3rem; border-radius: 999px; text-decoration: none; }
+  .icon {
+    flex: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%;
+    border: 2px solid var(--lime); color: var(--white); background: rgb(1 39 30 / 0.7);
+    box-shadow: 0 0 12px rgb(169 242 124 / 0.35); transition: background-color 0.2s, color 0.2s;
+  }
+  .label { display: block; line-height: 1.3; }
+  .label strong { display: block; font: 700 1.0625rem/1.25 var(--display); }
+  .label span { display: block; font-size: 0.9375rem; color: var(--mint); }
+  .list a:hover .icon, .list a:focus-visible .icon { background: var(--lime); color: var(--pine); }
+  .list a:hover strong { color: var(--lime); }
+
+  .pause {
+    position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center;
+    width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%; cursor: pointer;
+    border: 1px solid rgb(205 231 214 / 0.5); background: rgb(1 39 30 / 0.7); color: var(--mint);
+  }
+  .pause[hidden] { display: none; }
+  .pause .play, .pause.paused .bars { display: none; }
+  .pause.paused .play { display: inline; }
+
+  .swoosh { position: absolute; right: 0; bottom: 0; width: 55%; height: 3rem; pointer-events: none; }
+
+  /* Wide screens: words, tooth and list side by side. */
+  @container (min-width: 58rem) {
+    .layout {
+      /* The words and list line up with the header and the rest of the page. */
+      --edge: max(var(--gutter), calc((100cqw - 84rem) / 2 + var(--gutter)));
+      --words: clamp(17rem, 31cqw, 24rem);
+      --list: clamp(15rem, 27cqw, 19rem);
+      grid-template-columns: calc(var(--edge) + var(--words)) minmax(0, 1fr) calc(var(--edge) + var(--list));
+      min-height: clamp(31rem, 38cqw, 34rem);
+    }
+    .art { grid-area: 1 / 1 / 2 / -1; -webkit-mask-image: none; mask-image: none; }
+    /* Smaller on narrower screens, so the rings stay clear of the words. Stands on the bottom edge. */
+    .stage { left: 52%; top: auto; bottom: 0; translate: -50% 0; height: min(100%, 47cqw); opacity: 1; }
+    /* Soften the artwork's top edge when it doesn't reach the top of the banner. */
+    .stage :global(img) { -webkit-mask-image: linear-gradient(transparent, #000 12%); mask-image: linear-gradient(transparent, #000 12%); }
+    .intro { padding: 2.5rem 0 2.5rem var(--edge); text-align: left; }
+    .intro p { margin-inline: 0; }
+    h2 { font-size: clamp(2.25rem, 4.5cqw, 3.4rem); }
+    .list { grid-area: 1 / 3; align-self: center; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; width: auto; margin: 0; padding: 1.5rem var(--edge) 3.25rem 0; }
+    .list a { gap: 0.75rem; }
+    .icon { width: clamp(2.75rem, 4cqw, 3rem); height: clamp(2.75rem, 4cqw, 3rem); }
+    .pause { top: auto; bottom: 0.9rem; right: calc(var(--edge) + var(--list) + 0.5rem); }
+    .swoosh { width: 30%; height: 3.75rem; }
   }
 </style>

@@ -11,7 +11,7 @@ const serviceLinks = [
   ['Before and after', '/before-and-after/'],
 ];
 const links = [
-  ['About', '/about/'], ['New patients', '/new-patients/'], ['Emergency', '/emergency/'], ['Contact', '/contact/'],
+  ['About', '/about/'], ['New patients', '/new-patients/'], ['CDCP', '/new-patients/#cdcp'], ['Emergency', '/emergency/'], ['Contact', '/contact/'],
 ];
 const inServices = serviceLinks.some(([, href]) => href === path);
 ---
@@ -92,7 +92,7 @@ const inServices = serviceLinks.some(([, href]) => href === path);
 <style>
   header { position: sticky; top: 0; z-index: 20; background: var(--white); }
   .bar { display: flex; align-items: center; gap: 1.75rem; padding: 0.6rem max(var(--gutter), calc((100% - 84rem) / 2 + var(--gutter))); min-height: 5rem; }
-  .brand { display: flex; align-items: center; gap: 0.75rem; margin-right: auto; text-decoration: none; font: 700 1.3rem/1.05 var(--display); letter-spacing: -0.01em; }
+  .brand { display: flex; flex-shrink: 0; align-items: center; gap: 0.75rem; margin-right: auto; text-decoration: none; font: 700 1.3rem/1.05 var(--display); letter-spacing: -0.01em; }
   .brand img { width: 3.5rem; height: 3.5rem; }
   .brand span, .book { white-space: nowrap; }
   .wide { display: flex; gap: 1.5rem; align-items: center; }
@@ -111,6 +111,11 @@ const inServices = serviceLinks.some(([, href]) => href === path);
   .menu { display: none; }
   .thumbbar { display: none; }
 
+  /* Tighter spacing where the full menu only just fits. */
+  @media (max-width: 90rem) {
+    .bar { gap: 1rem; }
+    .wide { gap: 1rem; }
+  }
   @media (max-width: 80rem) {
     .wide { display: none; }
     .menu { display: block; }
