@@ -37,18 +37,18 @@ import { site, tel } from '../site';
 </script>
 
 <style>
-  section { background: var(--pine); color: var(--white); padding-block: var(--section); }
+  section { background: var(--navy); color: var(--white); padding-block: var(--section); }
   .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 7vw, 7rem); }
   .grid > div p { margin-top: 1.25rem; max-width: 36ch; }
   form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   .full { grid-column: 1 / -1; }
   label { display: grid; gap: 0.4rem; font-weight: 600; min-width: 0; }
-  input, select, textarea { width: 100%; min-width: 0; min-height: 3.25rem; padding: 0.7rem 0.9rem; border: 2px solid transparent; border-radius: 0.5rem; background: var(--white); color: var(--pine); font: 400 1.125rem var(--body); caret-color: var(--leaf); }
+  input, select, textarea { width: 100%; min-width: 0; min-height: 3.25rem; padding: 0.7rem 0.9rem; border: 2px solid transparent; border-radius: 0.5rem; background: var(--white); color: var(--navy); font: 400 1.125rem var(--body); caret-color: var(--blue); }
   textarea { resize: vertical; }
-  .button { background: var(--mint); border-color: var(--mint); color: var(--pine); }
+  .button { background: var(--ice); border-color: var(--ice); color: var(--navy); }
   .button:hover { background: var(--white); border-color: var(--white); }
-  .status { font-weight: 600; color: var(--blush); }
-  .status:not(:empty) { margin-top: 1rem; }
+  .status { font-weight: 600; }
+  .status:not(:empty) { margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 0.5rem; background: var(--ice); color: var(--navy); }
   @media (max-width: 56rem) { .grid { grid-template-columns: 1fr; } }
   @media (max-width: 30rem) { form { grid-template-columns: 1fr; } .button { width: 100%; } }
 </style>

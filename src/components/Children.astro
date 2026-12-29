@@ -14,15 +14,15 @@ import child from '../assets/child-checkup.jpg';
 </section>
 
 <style>
-  section { background: var(--mint); }
+  section { background: linear-gradient(var(--white), var(--ice-pale)); }
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
   .text { padding-block: var(--section); align-self: center; }
   .button { margin-top: 2rem; }
   p { margin-top: 1.25rem; }
-  img { width: 100%; height: calc(100% - var(--section) * 0.6); object-fit: cover; object-position: 60% 50%; border-radius: 0 0 50% 50% / 0 0 24% 24%; }
+  img { width: 100%; height: calc(100% - var(--section)); margin-top: calc(var(--section) * 0.4); object-fit: cover; object-position: 60% 50%; border-radius: 0.75rem 0.75rem 50% 50% / 0.75rem 0.75rem 24% 24%; }
   @media (max-width: 56rem) {
     .grid { grid-template-columns: 1fr; gap: 0; }
-    img { order: -1; height: auto; aspect-ratio: 4 / 3; }
+    img { order: -1; height: auto; margin-top: 2.5rem; aspect-ratio: 4 / 3; }
     .text { padding-block: 2.5rem 4.5rem; }
   }
 </style>

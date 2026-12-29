@@ -42,7 +42,7 @@ const faqs = [
     </div>
   </section>
 
-  <section id="cdcp" class="on-dark cdcp">
+  <section id="cdcp" class="cdcp">
     <div class="wrap grid">
       <div>
         <h2>We accept the Canadian Dental Care Plan</h2>
@@ -89,16 +89,16 @@ const faqs = [
   ol { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: 2.5rem; }
   ol li { counter-increment: step; }
   h3 { font-size: 1.6rem; }
-  ol h3::before { content: counter(step) '. '; color: var(--leaf); }
+  ol h3::before { content: counter(step) '. '; color: var(--blue); }
   ol p { margin-top: 0.7rem; }
-  .bring { margin-top: 3.5rem; padding-top: 2rem; border-top: 2px solid var(--mint); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); }
+  .bring { margin-top: 3.5rem; padding-top: 2rem; border-top: 2px solid var(--ice); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); }
   .bring ul { padding-left: 1.2rem; columns: 2; column-gap: 3rem; }
   .bring li { break-inside: avoid; padding-bottom: 0.5rem; }
-  ::marker { color: var(--emerald); }
-  .cdcp { background: var(--pine); color: var(--white); padding-block: var(--section); }
+  ::marker { color: var(--sky); }
+  .cdcp { background: linear-gradient(var(--white), var(--ice-pale) 30%, var(--ice-pale) 70%, var(--white)); padding-block: var(--section); }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 7vw, 7rem); }
   .big { font: 500 clamp(1.3rem, 2.1vw, 1.7rem)/1.35 var(--display); max-width: 36ch; }
-  .cdcp .big { color: var(--mint); margin-block: 1.6rem 1.25rem; }
+  .cdcp .big { color: var(--blue); margin-block: 1.6rem 1.25rem; }
   .facts p { margin-top: 0.6rem; }
   .facts ul { padding-left: 1.2rem; margin-block: 0.6rem 2.25rem; }
   .facts li { padding-block: 0.25rem; }
@@ -106,7 +106,7 @@ const faqs = [
   .nervous p + p { margin-top: 1.25rem; }
   .faq { padding-bottom: var(--section); }
   .faq .rows { margin-top: 2.5rem; }
-  .sample { display: inline-block; margin-right: 0.6rem; padding: 0 0.6rem; border: 2px dashed var(--leaf); border-radius: 0.4rem; font-weight: 600; font-size: 1rem; }
+  .sample { display: inline-block; margin-right: 0.6rem; padding: 0 0.6rem; border: 2px dashed var(--blue); border-radius: 0.4rem; font-weight: 600; font-size: 1rem; }
   @media (max-width: 56rem) { .grid, .nervous { grid-template-columns: 1fr; } }
   @media (max-width: 48rem) { ol, .bring { grid-template-columns: 1fr; } }
   @media (max-width: 30rem) { .bring ul { columns: 1; } .actions .button { width: 100%; } }

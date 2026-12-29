@@ -13,11 +13,11 @@ import { site, tel } from '../site';
 </section>
 
 <style>
-  section { background: var(--blush); padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+  section { background: linear-gradient(var(--ice), var(--ice-pale)); padding-block: clamp(3.5rem, 6vw, 5.5rem); }
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 4rem; align-items: center; }
   p { margin-top: 1rem; max-width: 52ch; }
   .more { font-weight: 600; }
-  .call { font: 800 clamp(2.4rem, 5vw, 4.25rem)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration-thickness: 3px; text-underline-offset: 0.14em; }
+  .call { font: 800 clamp(2.4rem, 5vw, 4.25rem)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration-thickness: 3px; text-underline-offset: 0.14em; color: var(--blue); }
   .call:hover { text-decoration-thickness: 6px; }
   .call span { display: block; width: max-content; font: 600 1.125rem var(--body); letter-spacing: 0; margin-bottom: 0.5rem; }
   @media (max-width: 62rem) { .grid { grid-template-columns: 1fr; } }
