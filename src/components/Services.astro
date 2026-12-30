@@ -44,14 +44,6 @@ const icons: Record<string, string> = {
           </li>
         ))}
       </ul>
-
-      <!-- Shown by the script, only when there is motion to pause. -->
-      <button class="pause" type="button" aria-label="Pause animation" hidden>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-          <path class="bars" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" />
-          <path class="play" d="M8 5l11 7l-11 7z" />
-        </svg>
-      </button>
     </div>
 
     <svg class="swoosh" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
@@ -118,7 +110,6 @@ const icons: Record<string, string> = {
   const path = smooth(ring);
   const banner = document.querySelector<HTMLElement>('#services .banner')!;
   const canvas = banner.querySelector('canvas')!;
-  const button = banner.querySelector<HTMLButtonElement>('.pause')!;
   const g = canvas.getContext('2d')!;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   // Kept here because reading still.matches on every frame can swallow its change event.
@@ -127,7 +118,6 @@ const icons: Record<string, string> = {
   let time = 0; // seconds of animation played, so that it resumes where it stopped
   let last: number | undefined;
   let request = 0;
-  let paused = false;
   let visible = false;
 
   function glow(x: number, y: number, r: number, a: number, squash = 1) {
@@ -206,21 +196,14 @@ const icons: Record<string, string> = {
     request = requestAnimationFrame(frame);
   }
 
-  // Runs only while on screen, not paused and motion is welcome.
+  // Runs only while on screen and motion is welcome.
   function update() {
     cancelAnimationFrame(request);
     last = undefined;
-    button.hidden = reduced;
-    button.classList.toggle('paused', paused);
-    button.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
-    if (visible && !paused && !reduced) request = requestAnimationFrame(frame);
+    if (visible && !reduced) request = requestAnimationFrame(frame);
     else draw();
   }
 
-  button.addEventListener('click', () => {
-    paused = !paused;
-    update();
-  });
   still.addEventListener('change', (e) => {
     reduced = e.matches;
     update();
@@ -289,15 +272,6 @@ const icons: Record<string, string> = {
   .list a:hover .icon, .list a:focus-visible .icon { background: var(--ice); color: var(--navy); }
   .list a:hover strong { color: var(--ice); text-decoration: underline; text-underline-offset: 0.2em; }
 
-  .pause {
-    position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center;
-    width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%; cursor: pointer;
-    border: 1px solid rgb(207 226 236 / 0.5); background: rgb(28 56 74 / 0.7); color: var(--ice);
-  }
-  .pause[hidden] { display: none; }
-  .pause .play, .pause.paused .bars { display: none; }
-  .pause.paused .play { display: inline; }
-
   .swoosh { position: absolute; right: 0; bottom: 0; width: 55%; height: 3rem; pointer-events: none; }
 
   /* Wide screens: words, tooth and list side by side. */
@@ -321,7 +295,6 @@ const icons: Record<string, string> = {
     .list { grid-area: 1 / 3; align-self: center; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; width: auto; margin: 0; padding: 1.5rem var(--edge) 3.25rem 0; }
     .list a { gap: 0.75rem; }
     .icon { width: clamp(2.75rem, 4cqw, 3rem); height: clamp(2.75rem, 4cqw, 3rem); }
-    .pause { top: auto; bottom: 0.9rem; right: calc(var(--edge) + var(--list) + 0.5rem); }
     .swoosh { width: 30%; height: 3.75rem; }
   }
 </style>
