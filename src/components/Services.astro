@@ -40,6 +40,7 @@ const icons: Record<string, string> = {
                 <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[s.slug]} /></svg>
               </span>
               <span class="label"><strong>{s.name}</strong> <span>({s.includes})</span></span>
+              <svg class="go" viewBox="7 3 11 18" width="13" height="21" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7l-7 7" /></svg>
             </a>
           </li>
         ))}
@@ -260,7 +261,10 @@ const icons: Record<string, string> = {
   .cdcp a { color: var(--ice); }
 
   .list { position: relative; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.5rem 1.5rem; width: min(100%, 48rem); margin: 0 auto; padding: 0.5rem var(--gutter) 4rem; }
-  .list a { display: flex; align-items: center; gap: 1rem; padding: 0.3rem; border-radius: 999px; text-decoration: none; }
+  .list a { display: flex; align-items: center; gap: 1rem; padding: 0.3rem; border-radius: 999px; text-decoration: none; transition: background-color 0.2s; }
+  .list a:active { background: rgb(207 226 236 / 0.14); }
+  .go { flex: none; margin-left: auto; color: var(--ice); transition: color 0.2s, translate 0.2s ease-out; }
+  .list a:hover .go, .list a:focus-visible .go { color: var(--white); translate: 0.25rem 0; }
   .icon {
     flex: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%;
     border: 2px solid var(--sky-light); color: var(--white); background: rgb(28 56 74 / 0.7);
@@ -293,7 +297,7 @@ const icons: Record<string, string> = {
     .intro p { margin-inline: 0; }
     h2 { font-size: clamp(2.25rem, 4.5cqw, 3.4rem); }
     .list { grid-area: 1 / 3; align-self: center; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; width: auto; margin: 0; padding: 1.5rem var(--edge) 3.25rem 0; }
-    .list a { gap: 0.75rem; }
+    .list a { gap: 0.6rem; }
     .icon { width: clamp(2.75rem, 4cqw, 3rem); height: clamp(2.75rem, 4cqw, 3rem); }
     .swoosh { width: 30%; height: 3.75rem; }
   }
